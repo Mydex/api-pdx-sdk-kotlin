@@ -40,6 +40,12 @@ class SelfReferralRequestBodyTest : ShouldSpec() {
             //modelInstance.serviceId shouldBe ("TODO")
         }
 
+        // to test the property `serviceIdentifier` - A UUIDv4 that uniquely identifies the service this referral relates to
+        should("test serviceIdentifier") {
+            // uncomment below to test the property
+            //modelInstance.serviceIdentifier shouldBe ("TODO")
+        }
+
         // to test the property `referreeBackground` - Background information about the referree
         should("test referreeBackground") {
             // uncomment below to test the property

@@ -6,6 +6,7 @@
 | ------------ | ------------- | ------------- | ------------- |
 | **featureBlock** | **kotlin.String** | Type of feature block this timeline item belongs to |  [optional] |
 | **featureBlockId** | **kotlin.Int** | ID of the feature block |  [optional] |
+| **serviceIdentifier** | [**java.util.UUID**](java.util.UUID.md) | A UUIDv4 that uniquely identifies the service this referral relates to |  [optional] |
 | **instance** | **kotlin.String** |  |  [optional] |
 | **source** | **kotlin.String** |  |  [optional] |
 | **createdTimestamp** | **kotlin.String** |  |  [optional] |

@@ -32,6 +32,7 @@ import com.squareup.moshi.JsonClass
  * Common fields shared across all referral types
  *
  * @param serviceId ID of the service being referred to
+ * @param serviceIdentifier A UUIDv4 that uniquely identifies the service this referral relates to
  * @param referreeBackground Background information about the referree
  * @param referreeRequirements Requirements of the referree
  * @param referreeAvailability 
@@ -51,6 +52,10 @@ data class ReferralCommonRequestBodyFields (
     /* ID of the service being referred to */
     @Json(name = "service_id")
     val serviceId: kotlin.Int? = null,
+
+    /* A UUIDv4 that uniquely identifies the service this referral relates to */
+    @Json(name = "service_identifier")
+    val serviceIdentifier: java.util.UUID? = null,
 
     /* Background information about the referree */
     @Json(name = "referree_background")

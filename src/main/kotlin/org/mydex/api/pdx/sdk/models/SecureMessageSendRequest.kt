@@ -33,6 +33,8 @@ import com.squareup.moshi.JsonClass
  * @param messageContent Content of the message
  * @param conversationId ID of the conversation formatted like {context}-{context_id} where context is e.g. 'referral' and context_id is the id of the specifc record in that context.
  * @param messageTo Recipient user ID
+ * @param serviceIdentifier A UUIDv4 that uniquely identifies the service this message relates to. Optional, but when present allows the SP to link the message to a specific service.
+ * @param serviceId ID of the service this message relates to. Optional.
  */
 
 
@@ -48,7 +50,15 @@ data class SecureMessageSendRequest (
 
     /* Recipient user ID */
     @Json(name = "message_to")
-    val messageTo: kotlin.String
+    val messageTo: kotlin.String,
+
+    /* A UUIDv4 that uniquely identifies the service this message relates to. Optional, but when present allows the SP to link the message to a specific service. */
+    @Json(name = "service_identifier")
+    val serviceIdentifier: java.util.UUID? = null,
+
+    /* ID of the service this message relates to. Optional. */
+    @Json(name = "service_id")
+    val serviceId: kotlin.Int? = null
 
 ) {
 

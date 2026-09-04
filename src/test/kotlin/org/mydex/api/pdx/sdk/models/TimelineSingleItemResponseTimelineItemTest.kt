@@ -48,6 +48,12 @@ class TimelineSingleItemResponseTimelineItemTest : ShouldSpec() {
             //modelInstance.featureBlockId shouldBe ("TODO")
         }
 
+        // to test the property `serviceIdentifier` - A UUIDv4 that uniquely identifies the service this referral relates to
+        should("test serviceIdentifier") {
+            // uncomment below to test the property
+            //modelInstance.serviceIdentifier shouldBe ("TODO")
+        }
+
         // to test the property `instance`
         should("test instance") {
             // uncomment below to test the property

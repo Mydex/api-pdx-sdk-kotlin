@@ -39,6 +39,12 @@ class ReferralSingleResponseReferralTest : ShouldSpec() {
             //modelInstance.id shouldBe ("TODO")
         }
 
+        // to test the property `serviceIdentifier` - A UUIDv4 that uniquely identifies the service this referral relates to
+        should("test serviceIdentifier") {
+            // uncomment below to test the property
+            //modelInstance.serviceIdentifier shouldBe ("TODO")
+        }
+
         // to test the property `createdTimestamp`
         should("test createdTimestamp") {
             // uncomment below to test the property

@@ -11,6 +11,7 @@
 | **timeSent** | **kotlin.String** | Timestamp when message was sent |  [optional] |
 | **timeReceived** | **kotlin.String** | Timestamp when message was received |  [optional] |
 | **messageContent** | **kotlin.String** | Content of the message |  [optional] |
+| **serviceIdentifier** | [**java.util.UUID**](java.util.UUID.md) | A UUIDv4 that uniquely identifies the service this message relates to, if one was provided |  [optional] |
 | **status** | [**inline**](#Status) | Message status |  [optional] |
 
 

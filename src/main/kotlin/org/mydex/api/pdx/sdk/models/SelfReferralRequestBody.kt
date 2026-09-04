@@ -32,6 +32,7 @@ import com.squareup.moshi.JsonClass
  * Fields for creating a self referral
  *
  * @param serviceId ID of the service being referred to
+ * @param serviceIdentifier A UUIDv4 that uniquely identifies the service this referral relates to
  * @param referreeBackground Background information about the referree
  * @param referreeRequirements Requirements of the referree
  * @param referreeAvailability 
@@ -51,6 +52,10 @@ data class SelfReferralRequestBody (
     /* ID of the service being referred to */
     @Json(name = "service_id")
     val serviceId: kotlin.Int,
+
+    /* A UUIDv4 that uniquely identifies the service this referral relates to */
+    @Json(name = "service_identifier")
+    val serviceIdentifier: java.util.UUID? = null,
 
     /* Background information about the referree */
     @Json(name = "referree_background")

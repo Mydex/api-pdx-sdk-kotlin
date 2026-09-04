@@ -75,6 +75,12 @@ class SecureMessageTest : ShouldSpec() {
             //modelInstance.messageContent shouldBe ("TODO")
         }
 
+        // to test the property `serviceIdentifier` - A UUIDv4 that uniquely identifies the service this message relates to, if one was provided
+        should("test serviceIdentifier") {
+            // uncomment below to test the property
+            //modelInstance.serviceIdentifier shouldBe ("TODO")
+        }
+
         // to test the property `status` - Message status
         should("test status") {
             // uncomment below to test the property

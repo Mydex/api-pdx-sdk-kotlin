@@ -51,5 +51,17 @@ class SecureMessageSendRequestTest : ShouldSpec() {
             //modelInstance.messageTo shouldBe ("TODO")
         }
 
+        // to test the property `serviceIdentifier` - A UUIDv4 that uniquely identifies the service this message relates to. Optional, but when present allows the SP to link the message to a specific service.
+        should("test serviceIdentifier") {
+            // uncomment below to test the property
+            //modelInstance.serviceIdentifier shouldBe ("TODO")
+        }
+
+        // to test the property `serviceId` - ID of the service this message relates to. Optional.
+        should("test serviceId") {
+            // uncomment below to test the property
+            //modelInstance.serviceId shouldBe ("TODO")
+        }
+
     }
 }

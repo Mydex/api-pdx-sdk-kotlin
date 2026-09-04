@@ -35,6 +35,7 @@ import com.squareup.moshi.JsonClass
  *
  * @param featureBlock Type of feature block this timeline item belongs to
  * @param featureBlockId ID of the feature block
+ * @param serviceIdentifier A UUIDv4 that uniquely identifies the service this referral relates to
  * @param instance 
  * @param source 
  * @param createdTimestamp 
@@ -93,6 +94,10 @@ data class TimelineSingleItemResponseTimelineItem (
     /* ID of the feature block */
     @Json(name = "feature_block_id")
     val featureBlockId: kotlin.Int? = null,
+
+    /* A UUIDv4 that uniquely identifies the service this referral relates to */
+    @Json(name = "service_identifier")
+    val serviceIdentifier: java.util.UUID? = null,
 
     @Json(name = "instance")
     val instance: kotlin.String? = null,

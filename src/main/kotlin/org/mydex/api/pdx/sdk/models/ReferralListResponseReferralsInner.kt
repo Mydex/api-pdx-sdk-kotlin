@@ -31,6 +31,7 @@ import com.squareup.moshi.JsonClass
  * 
  *
  * @param id 
+ * @param serviceIdentifier A UUIDv4 that uniquely identifies the service this referral relates to
  * @param createdTimestamp 
  * @param serviceId 
  * @param serviceName 
@@ -47,6 +48,10 @@ data class ReferralListResponseReferralsInner (
 
     @Json(name = "id")
     val id: kotlin.Int? = null,
+
+    /* A UUIDv4 that uniquely identifies the service this referral relates to */
+    @Json(name = "service_identifier")
+    val serviceIdentifier: java.util.UUID? = null,
 
     @Json(name = "created_timestamp")
     val createdTimestamp: kotlin.Long? = null,

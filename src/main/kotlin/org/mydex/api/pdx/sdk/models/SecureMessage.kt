@@ -37,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param timeSent Timestamp when message was sent
  * @param timeReceived Timestamp when message was received
  * @param messageContent Content of the message
+ * @param serviceIdentifier A UUIDv4 that uniquely identifies the service this message relates to, if one was provided
  * @param status Message status
  */
 
@@ -70,6 +71,10 @@ data class SecureMessage (
     /* Content of the message */
     @Json(name = "message_content")
     val messageContent: kotlin.String? = null,
+
+    /* A UUIDv4 that uniquely identifies the service this message relates to, if one was provided */
+    @Json(name = "service_identifier")
+    val serviceIdentifier: java.util.UUID? = null,
 
     /* Message status */
     @Json(name = "status")

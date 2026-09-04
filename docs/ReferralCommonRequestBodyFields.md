@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
 | **serviceId** | **kotlin.Int** | ID of the service being referred to |  [optional] |
+| **serviceIdentifier** | [**java.util.UUID**](java.util.UUID.md) | A UUIDv4 that uniquely identifies the service this referral relates to |  [optional] |
 | **referreeBackground** | **kotlin.String** | Background information about the referree |  [optional] |
 | **referreeRequirements** | **kotlin.String** | Requirements of the referree |  [optional] |
 | **referreeAvailability** | [**ReferralCommonRequestBodyFieldsReferreeAvailability**](ReferralCommonRequestBodyFieldsReferreeAvailability.md) |  |  [optional] |
