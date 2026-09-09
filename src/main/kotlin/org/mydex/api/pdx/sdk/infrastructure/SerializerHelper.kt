@@ -6,6 +6,8 @@ import com.squareup.moshi.adapters.EnumJsonAdapter
 object SerializerHelper {
     fun addEnumUnknownDefaultCase(moshiBuilder: Moshi.Builder): Moshi.Builder {
         return moshiBuilder
+            .add(org.mydex.api.pdx.sdk.models.AddReferralResponse.Status::class.java, EnumJsonAdapter.create(org.mydex.api.pdx.sdk.models.AddReferralResponse.Status::class.java)
+                .withUnknownFallback(org.mydex.api.pdx.sdk.models.AddReferralResponse.Status.unknown_default_open_api))
             .add(org.mydex.api.pdx.sdk.models.CalendarAppointmentCreateRequestBody.Status::class.java, EnumJsonAdapter.create(org.mydex.api.pdx.sdk.models.CalendarAppointmentCreateRequestBody.Status::class.java)
                 .withUnknownFallback(org.mydex.api.pdx.sdk.models.CalendarAppointmentCreateRequestBody.Status.unknown_default_open_api))
             .add(org.mydex.api.pdx.sdk.models.CalendarAppointmentCreateRequestBody.Context::class.java, EnumJsonAdapter.create(org.mydex.api.pdx.sdk.models.CalendarAppointmentCreateRequestBody.Context::class.java)

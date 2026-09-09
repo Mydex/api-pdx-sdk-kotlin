@@ -1,6 +1,9 @@
 .openapi-generator-ignore
 README.md
 build.gradle
+docs/AddReferralData.md
+docs/AddReferralRequestBody.md
+docs/AddReferralResponse.md
 docs/AuthErrorResponse.md
 docs/AuthErrorResponseError.md
 docs/CalendarApi.md
@@ -69,6 +72,9 @@ src/main/kotlin/org/mydex/api/pdx/sdk/infrastructure/Serializer.kt
 src/main/kotlin/org/mydex/api/pdx/sdk/infrastructure/SerializerHelper.kt
 src/main/kotlin/org/mydex/api/pdx/sdk/infrastructure/URIAdapter.kt
 src/main/kotlin/org/mydex/api/pdx/sdk/infrastructure/UUIDAdapter.kt
+src/main/kotlin/org/mydex/api/pdx/sdk/models/AddReferralData.kt
+src/main/kotlin/org/mydex/api/pdx/sdk/models/AddReferralRequestBody.kt
+src/main/kotlin/org/mydex/api/pdx/sdk/models/AddReferralResponse.kt
 src/main/kotlin/org/mydex/api/pdx/sdk/models/AuthErrorResponse.kt
 src/main/kotlin/org/mydex/api/pdx/sdk/models/AuthErrorResponseError.kt
 src/main/kotlin/org/mydex/api/pdx/sdk/models/CalendarAppointmentCreateRequestBody.kt
@@ -110,6 +116,9 @@ src/test/kotlin/org/mydex/api/pdx/sdk/apis/CalendarApiTest.kt
 src/test/kotlin/org/mydex/api/pdx/sdk/apis/ReferralsApiTest.kt
 src/test/kotlin/org/mydex/api/pdx/sdk/apis/SecureMessagesApiTest.kt
 src/test/kotlin/org/mydex/api/pdx/sdk/apis/TimelineApiTest.kt
+src/test/kotlin/org/mydex/api/pdx/sdk/models/AddReferralDataTest.kt
+src/test/kotlin/org/mydex/api/pdx/sdk/models/AddReferralRequestBodyTest.kt
+src/test/kotlin/org/mydex/api/pdx/sdk/models/AddReferralResponseTest.kt
 src/test/kotlin/org/mydex/api/pdx/sdk/models/AuthErrorResponseErrorTest.kt
 src/test/kotlin/org/mydex/api/pdx/sdk/models/AuthErrorResponseTest.kt
 src/test/kotlin/org/mydex/api/pdx/sdk/models/CalendarAppointmentCreateRequestBodyTest.kt

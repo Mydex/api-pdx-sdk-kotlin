@@ -4,11 +4,72 @@ All URIs are relative to *https://api.mydex.org*
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**addReferral**](ReferralsApi.md#addReferral) | **POST** /referrals/add | Initiates a referral to a remote DSSA. |
 | [**getAllReferrals**](ReferralsApi.md#getAllReferrals) | **GET** /referrals/read-all | Retrieve rall referrals for a given member. |
 | [**getSingleReferral**](ReferralsApi.md#getSingleReferral) | **GET** /referrals/read-single | Retrieve a single referral by id for a given member. |
 | [**postSelfReferral**](ReferralsApi.md#postSelfReferral) | **POST** /referrals/self-refer | Supports self-referral. |
 | [**updateReferralStatus**](ReferralsApi.md#updateReferralStatus) | **PUT** /referrals/update-status | Supports updating the status of a referral. |
 
+
+<a id="addReferral"></a>
+# **addReferral**
+> AddReferralResponse addReferral(connectionToken, uid, conId, addReferralRequestBody)
+
+Initiates a referral to a remote DSSA.
+
+Creates a new referral in the member&#39;s PDS targeting a remote service identified by a DSSA UUID. If the member is already connected to the remote DSSA the referral is created with status &#39;complete&#39; and the remote service is notified. If the member is not connected the referral is created with status &#39;pending&#39; and either an FTC URL is returned (member_present&#x3D;true) or a notification is sent to the member (member_present&#x3D;false).
+
+### Example
+```kotlin
+// Import classes:
+//import org.mydex.api.pdx.sdk.infrastructure.*
+//import org.mydex.api.pdx.sdk.models.*
+
+val apiInstance = ReferralsApi()
+val connectionToken : kotlin.String = abc123xyz456 // kotlin.String | Member's Connection Key
+val uid : kotlin.String = 1234 // kotlin.String | The unique ID of a mydex member
+val conId : kotlin.String = 1234-67890 // kotlin.String | The connection_id is a shared id between a connection and a member. It is a hyphenated combination of the member UID and the Dedicated Connection NID.
+val addReferralRequestBody : AddReferralRequestBody =  // AddReferralRequestBody | 
+try {
+    val result : AddReferralResponse = apiInstance.addReferral(connectionToken, uid, conId, addReferralRequestBody)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling ReferralsApi#addReferral")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling ReferralsApi#addReferral")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| **connectionToken** | **kotlin.String**| Member&#39;s Connection Key | |
+| **uid** | **kotlin.String**| The unique ID of a mydex member | |
+| **conId** | **kotlin.String**| The connection_id is a shared id between a connection and a member. It is a hyphenated combination of the member UID and the Dedicated Connection NID. | |
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **addReferralRequestBody** | [**AddReferralRequestBody**](AddReferralRequestBody.md)|  | [optional] |
+
+### Return type
+
+[**AddReferralResponse**](AddReferralResponse.md)
+
+### Authorization
+
+
+Configure oauth2 statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure oauth2 dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
 
 <a id="getAllReferrals"></a>
 # **getAllReferrals**

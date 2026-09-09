@@ -27,6 +27,8 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import org.mydex.api.pdx.sdk.apis.ReferralsApi
+import org.mydex.api.pdx.sdk.models.AddReferralRequestBody
+import org.mydex.api.pdx.sdk.models.AddReferralResponse
 import org.mydex.api.pdx.sdk.models.AuthErrorResponse
 import org.mydex.api.pdx.sdk.models.CreateResponse
 import org.mydex.api.pdx.sdk.models.ErrorResponse
@@ -40,6 +42,17 @@ class ReferralsApiTest : ShouldSpec() {
     init {
         // uncomment below to create an instance of ReferralsApi
         //val apiInstance = ReferralsApi()
+
+        // to test addReferral
+        should("test addReferral") {
+            // uncomment below to test addReferral
+            //val connectionToken : kotlin.String = abc123xyz456 // kotlin.String | Member's Connection Key
+            //val uid : kotlin.String = 1234 // kotlin.String | The unique ID of a mydex member
+            //val conId : kotlin.String = 1234-67890 // kotlin.String | The connection_id is a shared id between a connection and a member. It is a hyphenated combination of the member UID and the Dedicated Connection NID.
+            //val addReferralRequestBody : AddReferralRequestBody =  // AddReferralRequestBody | 
+            //val result : AddReferralResponse = apiInstance.addReferral(connectionToken, uid, conId, addReferralRequestBody)
+            //result shouldBe ("TODO")
+        }
 
         // to test getAllReferrals
         should("test getAllReferrals") {

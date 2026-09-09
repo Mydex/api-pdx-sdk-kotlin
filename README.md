@@ -51,6 +51,7 @@ All URIs are relative to *https://api.mydex.org*
 | *CalendarApi* | [**postCalendarAppointment**](docs/CalendarApi.md#postcalendarappointment) | **POST** /calendar/add-appointment | Supports adding a calendar-appointment. |
 | *CalendarApi* | [**postCalendarEvent**](docs/CalendarApi.md#postcalendarevent) | **POST** /calendar/add-event | Supports adding a calendar-event. |
 | *CalendarApi* | [**putCalendarEvent**](docs/CalendarApi.md#putcalendarevent) | **PUT** /calendar/update-event | Supports updating a calendar-event. |
+| *ReferralsApi* | [**addReferral**](docs/ReferralsApi.md#addreferral) | **POST** /referrals/add | Initiates a referral to a remote DSSA. |
 | *ReferralsApi* | [**getAllReferrals**](docs/ReferralsApi.md#getallreferrals) | **GET** /referrals/read-all | Retrieve rall referrals for a given member. |
 | *ReferralsApi* | [**getSingleReferral**](docs/ReferralsApi.md#getsinglereferral) | **GET** /referrals/read-single | Retrieve a single referral by id for a given member. |
 | *ReferralsApi* | [**postSelfReferral**](docs/ReferralsApi.md#postselfreferral) | **POST** /referrals/self-refer | Supports self-referral. |
@@ -65,6 +66,9 @@ All URIs are relative to *https://api.mydex.org*
 <a id="documentation-for-models"></a>
 ## Documentation for Models
 
+ - [org.mydex.api.pdx.sdk.models.AddReferralData](docs/AddReferralData.md)
+ - [org.mydex.api.pdx.sdk.models.AddReferralRequestBody](docs/AddReferralRequestBody.md)
+ - [org.mydex.api.pdx.sdk.models.AddReferralResponse](docs/AddReferralResponse.md)
  - [org.mydex.api.pdx.sdk.models.AuthErrorResponse](docs/AuthErrorResponse.md)
  - [org.mydex.api.pdx.sdk.models.AuthErrorResponseError](docs/AuthErrorResponseError.md)
  - [org.mydex.api.pdx.sdk.models.CalendarAppointmentCreateRequestBody](docs/CalendarAppointmentCreateRequestBody.md)

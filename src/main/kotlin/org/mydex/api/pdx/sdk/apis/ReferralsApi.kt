@@ -27,6 +27,8 @@ import java.io.IOException
 import okhttp3.Call
 import okhttp3.HttpUrl
 
+import org.mydex.api.pdx.sdk.models.AddReferralRequestBody
+import org.mydex.api.pdx.sdk.models.AddReferralResponse
 import org.mydex.api.pdx.sdk.models.AuthErrorResponse
 import org.mydex.api.pdx.sdk.models.CreateResponse
 import org.mydex.api.pdx.sdk.models.ErrorResponse
@@ -58,6 +60,94 @@ open class ReferralsApi(basePath: kotlin.String = defaultBasePath, client: Call.
         val defaultBasePath: String by lazy {
             System.getProperties().getProperty(ApiClient.BASE_URL_KEY, "https://api.mydex.org")
         }
+    }
+
+    /**
+     * POST /referrals/add
+     * Initiates a referral to a remote DSSA.
+     * Creates a new referral in the member&#39;s PDS targeting a remote service identified by a DSSA UUID. If the member is already connected to the remote DSSA the referral is created with status &#39;complete&#39; and the remote service is notified. If the member is not connected the referral is created with status &#39;pending&#39; and either an FTC URL is returned (member_present&#x3D;true) or a notification is sent to the member (member_present&#x3D;false).
+     * @param connectionToken Member&#39;s Connection Key
+     * @param uid The unique ID of a mydex member
+     * @param conId The connection_id is a shared id between a connection and a member. It is a hyphenated combination of the member UID and the Dedicated Connection NID.
+     * @param addReferralRequestBody  (optional)
+     * @return AddReferralResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun addReferral(connectionToken: kotlin.String, uid: kotlin.String, conId: kotlin.String, addReferralRequestBody: AddReferralRequestBody? = null) : AddReferralResponse {
+        val localVarResponse = addReferralWithHttpInfo(connectionToken = connectionToken, uid = uid, conId = conId, addReferralRequestBody = addReferralRequestBody)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as AddReferralResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /referrals/add
+     * Initiates a referral to a remote DSSA.
+     * Creates a new referral in the member&#39;s PDS targeting a remote service identified by a DSSA UUID. If the member is already connected to the remote DSSA the referral is created with status &#39;complete&#39; and the remote service is notified. If the member is not connected the referral is created with status &#39;pending&#39; and either an FTC URL is returned (member_present&#x3D;true) or a notification is sent to the member (member_present&#x3D;false).
+     * @param connectionToken Member&#39;s Connection Key
+     * @param uid The unique ID of a mydex member
+     * @param conId The connection_id is a shared id between a connection and a member. It is a hyphenated combination of the member UID and the Dedicated Connection NID.
+     * @param addReferralRequestBody  (optional)
+     * @return ApiResponse<AddReferralResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun addReferralWithHttpInfo(connectionToken: kotlin.String, uid: kotlin.String, conId: kotlin.String, addReferralRequestBody: AddReferralRequestBody?) : ApiResponse<AddReferralResponse?> {
+        val localVariableConfig = addReferralRequestConfig(connectionToken = connectionToken, uid = uid, conId = conId, addReferralRequestBody = addReferralRequestBody)
+
+        return request<AddReferralRequestBody, AddReferralResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation addReferral
+     *
+     * @param connectionToken Member&#39;s Connection Key
+     * @param uid The unique ID of a mydex member
+     * @param conId The connection_id is a shared id between a connection and a member. It is a hyphenated combination of the member UID and the Dedicated Connection NID.
+     * @param addReferralRequestBody  (optional)
+     * @return RequestConfig
+     */
+    fun addReferralRequestConfig(connectionToken: kotlin.String, uid: kotlin.String, conId: kotlin.String, addReferralRequestBody: AddReferralRequestBody?) : RequestConfig<AddReferralRequestBody> {
+        val localVariableBody = addReferralRequestBody
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("uid", listOf(uid.toString()))
+                put("con_id", listOf(conId.toString()))
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        connectionToken.apply { localVariableHeaders["Connection-Token"] = this.toString() }
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/referrals/add",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
     }
 
     /**
